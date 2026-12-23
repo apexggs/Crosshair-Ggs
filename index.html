@@ -1,0 +1,184 @@
+<!doctype html><meta charset="utf-8"><title>Crosshair Ggs</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#f5f5f5;font:14px Inter,system-ui,sans-serif;color-scheme:dark;display:flex}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid #2a2a2a;border-radius:999px;padding:10px 20px;transition:.12s}button:hover{border-color:#888}button:active{transform:scale(.97)}button.on,button.on:hover{background:#f5f5f5;color:#050505;font-weight:600}
+nav{width:248px;flex:none;height:100vh;position:sticky;top:0;background:#0a0a0a;border-right:1px solid #1f1f1f;padding:24px 16px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px 'Space Grotesk';margin:0 4px 24px}.brand img{width:52px}
+nav button{display:flex;gap:12px;align-items:center;border:0;border-radius:12px;padding:12px;color:#a1a1a1}nav button:hover{background:#161616}svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sync{margin-top:auto;border:1px solid #242424;border-radius:14px;padding:14px;background:#0f0f0f}small,.m{color:#a1a1a1}
+.col{flex:1;min-width:0;padding:28px;max-width:1500px}header{display:flex;gap:12px;align-items:center;margin-bottom:20px}header>div{margin-right:auto}h1{font:700 28px 'Space Grotesk';margin:0}h3{font:500 16px 'Space Grotesk';margin:0 0 12px}
+input[type=text],input:not([type]),select{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:999px;padding:11px 18px}input[type=range]{width:100%;accent-color:#f5f5f5}
+.switch{width:64px;height:36px;padding:3px;background:#1c1c1c}.switch i{display:block;width:28px;height:28px;border-radius:50%;background:#777;transition:.2s}.switch.on i{background:#050505;transform:translateX(28px)}
+.top{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.box{background:#0f0f0f;border:1px solid #1f1f1f;border-radius:18px;padding:16px}
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stage{height:240px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#0a0a0a linear-gradient(#ffffff0d 1px,#0000 1px) 0 0/20px 20px}.big .stage{height:480px}
+label{display:block;margin:10px 0}label span{display:flex;justify-content:space-between;color:#a1a1a1}output{font-family:'JetBrains Mono';color:#f5f5f5}
+.acts{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}.acts div{margin-right:auto}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #242424;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:90px}.bars div{flex:1;text-align:center;color:#a1a1a1}.bars i{display:block;background:#666;border-radius:5px;margin-bottom:6px}.bars div:last-child i{background:#f5f5f5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.tile{position:relative;height:120px;display:grid;place-items:center;overflow:hidden;background:#0f0f0f;border:1px solid #1f1f1f;border-radius:14px;cursor:pointer}.tile:hover,.tile.on{border-color:#f5f5f5}.tile:not(:hover) svg *{animation:none!important}.tile button{position:absolute;top:2px;border:0;padding:2px 8px}.tile small{position:absolute;bottom:8px}.add{border-style:dashed}
+#arena{position:relative;height:460px;background:#0f0f0f;border-radius:18px;overflow:hidden;display:grid;place-items:center}#t{position:absolute;width:44px;height:44px;padding:0;background:#f5f5f5}
+dialog{background:#0f0f0f;color:#f5f5f5;border:1px solid #333;border-radius:18px;padding:22px;width:420px}dialog::backdrop{background:#000a}
+.tile{content-visibility:auto}
+#arena{position:fixed;inset:0;height:auto;margin:0;border-radius:0;display:block;z-index:20;background:#0b0b0d;cursor:none;user-select:none;overflow:hidden}.world{position:absolute;inset:0;background:linear-gradient(#ffffff0a 1px,#0000 1px) 0 0/60px 60px,linear-gradient(90deg,#ffffff0a 1px,#0000 1px) 0 0/60px 60px}
+.tg{position:absolute;border-radius:50%;background:radial-gradient(#fff 0 25%,#22e5ff 30%)}.aim{position:absolute;left:0;top:0;pointer-events:none}.hud{position:absolute;top:20px;left:0;right:0;text-align:center;font:700 22px 'Space Grotesk';pointer-events:none}.quit{position:absolute;right:20px;top:14px;cursor:pointer}
+.toast{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;gap:12px;align-items:center;background:#f5f5f5;color:#050505;padding:14px 20px;border-radius:14px}.toast img{filter:invert(1)}
+
+.col{padding-top:56px;margin:0 auto;max-width:1700px}nav .join{margin-top:10px;justify-content:center;border:1px solid #2a2a2a;color:#fff}.join img{width:34px;height:auto;margin-right:8px}
+header h1{display:flex;align-items:center}main{background:url(dragon.png) no-repeat right bottom/0}.mark{display:block;margin:0 0 0 12px;width:56px}
+body{user-select:none}input,textarea{user-select:text}img{-webkit-user-drag:none}::-webkit-scrollbar{display:none}
+select,select::picker(select){appearance:base-select}
+select{display:flex;width:100%;margin-top:6px;align-items:center;justify-content:space-between;cursor:pointer}select:hover,select:open{border-color:#f5f5f5}
+select::picker(select){background:#0f0f0f;border:1px solid #2a2a2a;border-radius:14px;padding:6px;margin-top:6px;box-shadow:0 12px 30px #000c;width:anchor-size(width)}
+option{padding:9px 12px;border-radius:9px;cursor:pointer;color:#a1a1a1}option:hover,option:focus{background:#1c1c1c;color:#fff}option:checked{background:#f5f5f5;color:#050505;font-weight:600}
+.cur{display:grid;grid-template-columns:210px minmax(300px,1fr) 240px;gap:16px;align-items:start}.states{max-height:calc(100vh - 188px);overflow:auto}.states button{display:block;width:100%;text-align:left;margin-bottom:4px;padding:8px 12px;border-radius:10px;color:#777}.states button.sel{color:#fff;border-color:#888}
+#cv{display:block;width:100%;max-width:360px;margin:auto;border-radius:12px;cursor:crosshair;background:repeating-conic-gradient(#222 0 25%,#2c2c2c 0 50%) 0 0/24px 24px}
+.quick{display:grid;grid-template-columns:repeat(3,36px);gap:6px}.quick button{height:36px;padding:0;border-radius:8px}.cur section:last-child>button{display:block;width:100%;margin-top:8px}
+#welcome{position:fixed;inset:0;z-index:9;background:#050505;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}#welcome input{width:280px;text-align:center}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:12px}.presets button{height:48px;padding:0;border-radius:10px;display:grid;place-items:center}.presets img{width:32px;height:32px}
+.presets{max-height:220px;overflow:auto}
+.chead{display:flex;gap:14px;align-items:center}.chead h3{margin:0 0 4px}.cprev{width:72px;height:72px;flex:none;border:1px solid #2a2a2a;border-radius:14px;background:#050505;overflow:hidden}
+.codebox{margin:16px 0 12px;max-height:120px;overflow:auto;padding:12px 14px;background:#050505;border:1px dashed #333;border-radius:12px;font:12px/1.6 'JetBrains Mono',monospace;color:#a1a1a1;word-break:break-all;user-select:text}.wide{width:100%}
+
+.rm *{animation:none!important;transition:none!important}
+.set{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}.scats{position:sticky;top:56px;display:flex;flex-direction:column;gap:4px}.scats button{text-align:left;border-radius:10px;border-color:transparent;background:none}.scats button:hover{background:#161616}.scats button.on{background:#fff}
+.sh{font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;margin:24px 0 10px}.sh:first-child{margin-top:0}.card2{background:#0f0f0f;border:1px solid #1f1f1f;border-radius:16px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #1a1a1a}.srow:first-child{border-top:0}.srow.sub{padding-left:52px;background:#0b0b0b}.sic{width:38px;height:38px;border-radius:10px;background:#181818;display:grid;place-items:center;flex:none;color:#bbb}
+.stx{flex:1;min-width:0}.stx b{display:block;font-weight:600}.stx small{color:#8a8a8a}.sctl{display:flex;align-items:center;gap:10px}.sctl input[type=range]{width:220px}.sctl output{min-width:40px;text-align:right;font-family:'JetBrains Mono',monospace;color:#bbb}.sctl select{max-width:230px}
+button.danger{color:#ff6b6b;border-color:#5a2222}button.danger:hover{background:#2a1111;border-color:#ff6b6b}
+[hidden]{display:none!important}
+.wc{position:fixed;top:0;left:248px;right:0;z-index:10;display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;background:#050505}.wc button{width:32px;height:32px;padding:0;border-radius:50%;color:#aaa;background:#141414;line-height:1;font-size:13px}.wc button:hover{color:#fff;border-color:#666}.wc button:last-child:hover{background:#c62828;border-color:#c62828}
+.eq{margin-top:auto;border:1px solid #242424;border-radius:16px;background:#0f0f0f;padding:12px;text-align:center}.eq small{color:#8a8a8a;letter-spacing:.1em;text-transform:uppercase;font-size:10px}.eqv{height:96px;display:grid;place-items:center;overflow:hidden}.eq b{display:block;margin-bottom:8px}.eqs{display:flex;justify-content:space-between;color:#9a9a9a;font-size:12px;padding:5px 2px;border-top:1px solid #1c1c1c}
+.scats{background:#0a0a0a;border:1px solid #1f1f1f;border-radius:16px;padding:10px}.scats small{display:block;color:#8a8a8a;letter-spacing:.12em;text-transform:uppercase;font-size:10px;padding:6px 10px 8px}.scats button{display:flex;align-items:center;gap:10px;padding:11px 12px;color:#cfcfcf}.scats button.on{color:#000}.scats .i{width:18px;height:18px}
+.dd{position:relative;display:inline-block}.ddb{display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:190px;background:#141414;border-radius:12px}.ddb i{font-style:normal;color:#888}
+.ddl{position:absolute;right:0;top:calc(100% + 6px);min-width:100%;z-index:30;background:#121212;border:1px solid #333;border-radius:14px;padding:6px;box-shadow:0 14px 40px #000c;max-height:280px;overflow:auto}.ddl button{display:block;width:100%;text-align:left;border:0;border-radius:9px;white-space:nowrap;padding:9px 12px}.ddl button:hover{background:#1e1e1e}.ddl button.on{background:#fff;color:#000}
+.fld{margin:10px 0}.fld>span{display:block;color:#a1a1a1;margin-bottom:6px}.fld .dd,.fld .ddb{width:100%}.fld .ddl{left:0}
+header{flex-wrap:wrap}header h1,header .m{white-space:nowrap}.top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}nav{overflow-y:auto}nav>*{flex-shrink:0}
+@media(max-width:1100px){.cur{grid-template-columns:180px minmax(0,1fr)}.cur>section:last-child{grid-column:1/-1}}
+</style>
+<body><div class="wc"><button data-win="min" aria-label="Minimize" title="Minimize">—</button><button data-win="full" aria-label="Full screen" title="Full screen (F11)">⛶</button><button data-win="close" aria-label="Close" title="Close">✕</button></div><nav></nav><div class="col"><header></header><main></main></div><dialog></dialog><input type="file" id="f" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" id="cf" accept="image/*" hidden>
+<script src="cursorui.js"></script><script src="draw.js"></script><script src="three.min.js"></script><script src="train.js"></script><script src="aim3d.js"></script>
+<script>
+let shown=120,boot=false,S,tab='Home',cat='All',query='',wait='',game=0,audio,last;
+const $=q=>document.querySelector(q),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const cur=()=>S.list.find(c=>c.id===S.active),set=()=>{api.set(S);render()};
+const icons={Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Library:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',Cursor:'M5 3l14 8-6 2-3 6z',Edit:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4','Aim Train':'M12 4a8 8 0 100 16 8 8 0 000-16M12 1v6M12 17v6M1 12h6M17 12h6',Profile:'M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-9 15-9 16 0',Settings:'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4'};
+const kind=c=>c.cat||(c.recoil?'Recoil':c.anim?'Animated':c.image?'Photos':'Classic');
+const card=c=>`<div class="tile ${c.id===S.active?'on':''}" data-use="${c.id}">${draw(c,2.6,110)}<button style="right:4px" data-save="${c.id}" aria-label="Save">${c.saved?'★':'☆'}</button><button style="left:4px" data-del="${c.id}" aria-label="Delete">×</button><small>${esc(c.name)}</small></div>`;
+const newTile='<button class="tile add" data-act="new">＋ New crosshair</button>';
+const slider=(k,n,min,max,step=1)=>`<label><span>${n}<output>${cur()[k]}</output></span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${cur()[k]}"></label>`;
+const dd=(a,k,o,v)=>`<div class="dd"><button class="ddb" data-dd="1">${esc(o.find(x=>x[0]===v)?.[1]??v)}<i>▾</i></button><div class="ddl" hidden>${o.map(([x,t])=>`<button class="${x===v?'on':''}" data-${a}v="${k}|${x}">${t}</button>`).join('')}</div></div>`;
+const pick=(k,n,v,o)=>`<div class="fld"><span>${n}</span>${dd('s',k,o.map(x=>[x,x||'none']),v)}</div>`;
+const week=()=>{const d=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*864e5)),v=d.map(x=>(S.log||{})[x.toDateString()]||0),max=Math.max(1,...v);return `<div class="bars">${d.map((x,i)=>`<div title="${(v[i]/60).toFixed(1)} min"><i style="height:${3+v[i]/max*60}px"></i>${'SMTWTFS'[x.getDay()]}</div>`).join('')}</div>`};
+const found=()=>S.list.filter(c=>(cat==='All'||(cat==='Saved'?c.saved:kind(c)===cat))&&c.name.toLowerCase().includes(query.toLowerCase())).slice(0,shown).map(card).join('')+newTile;
+const pages={
+Home:()=>{const c=cur(),sv=S.list.filter(x=>x.saved),list=(sv.length?sv:S.list).slice(0,4);return `<div class="top"><section class="box"><div class="edit"><div class="stage">${draw(c,6,240)}</div><div>${slider('scale','Size',.2,4,.05)+slider('gap','Gap',0,30)+slider('thick','Thickness',1,12)+slider('opacity','Opacity',10,100)}</div></div><div class="acts"><div><small>Active crosshair</small><h3>${esc(c.name)}</h3></div><button data-act="copy">Copy code</button><button class="on" data-tab="Edit">Edit</button></div></section>
+<div><section class="box"><h3>Today’s training</h3>${lines()}</section><section class="box" style="margin-top:12px"><h3>Last 7 days</h3>${week()}</section></div></div><div class="acts"><div><h3>Saved crosshairs</h3></div><button data-tab="Library">Manage</button></div><div class="grid" style="margin-top:8px">${list.map(card).join('')}${newTile}</div>`},
+Library:()=>`<div class="acts" style="margin:0 0 16px">${['All','Saved','Classic','Tactical','Neon','Animated','Recoil','Bullet drop','Photos'].map(n=>`<button class="${n===cat?'on':''}" data-cat="${n}">${n}</button>`).join('')}<button data-act="upload">Upload photo</button></div><div class="grid" id="lib">${found()}</div><div class="acts"><div></div><button data-act="more">Show more</button></div>`,
+Edit:()=>{const c=cur();return `<div class="top big"><section class="box"><div class="stage" title="Hold to test recoil">${draw(c,6,460)}</div></section><section class="box"><input id="name" value="${esc(c.name)}" maxlength="30" aria-label="Name" style="width:100%">
+${c.image?slider('size','Photo size',8,200):`<label><span>Color</span><input type="color" data-k="color" value="${c.color}"></label><div class="acts">${['#ffffff','#ff2a1a','#38ff6a','#22e5ff','#ffe600','#ff4fd8','#a66bff','#ff8a1e'].map(v=>`<button data-color="${v}" aria-label="${v}" style="background:${v};width:30px;height:30px;padding:0"></button>`).join('')}</div>`+slider('len','Arm length',0,40)+slider('gap','Gap',0,30)+slider('thick','Thickness',1,12)+slider('dot','Dot',0,20)+slider('outline','Outline',0,4,.5)}
+${slider('scale','Size',.2,4,.05)+slider('rot','Rotation',0,360)+slider('opacity','Opacity',10,100)}${pick('anim','Animation',c.anim,anims)}${pick('recoil','Recoil',c.recoil,recoils)}<div class="acts"><button data-act="new">Duplicate</button><button data-act="copy">Copy code</button><button class="on" data-tab="Home">Done</button></div></section></div>`},
+'Aim Train':()=>trainPage(),
+Cursor:()=>cursorPage(),
+Profile:()=>`<section class="box" style="text-align:center"><img src="dragon.png" width="230" alt="Crosshair Ggs"><h1>${esc(S.username||'')}</h1><p><input id="uname" value="${esc(S.username||'')}" maxlength="24" aria-label="Username"> <button data-act="saveuser">Save username</button></p><p class="m">Owner: Apex ggs</p><p>${S.list.length} crosshairs · ${S.list.filter(c=>c.saved).length} saved</p><button class="on" data-act="discord"><img src="join.png" alt="" style="width:30px;vertical-align:middle;margin-right:8px;filter:invert(1)">Join Discord</button></section>`,
+Settings:()=>{const sec=SET(),names=['All',...Object.keys(sec)];return `<div class="set"><div class="scats"><small>Categories</small>${names.map(n=>`<button class="${n===scat?'on':''}" data-scat="${n}"><svg class="i" viewBox="0 0 24 24"><path d="${CATIC[n]}"/></svg>${n}</button>`).join('')}</div><div>${Object.entries(sec).filter(([n])=>scat==='All'||n===scat).map(([n,r])=>`<h3 class="sh">${n}</h3><div class="card2">${r.join('')}</div>`).join('')}</div></div>`}};
+const DEF={sound:true,visible:true,fullscreen:true,screenMode:'mouse',gscale:1,offX:0,offY:0,startHidden:false,splash:true,reduceMotion:false,keepTop:true,discord:true,rpcName:true,rpcButton:true,aimMode:'off'};
+let scat='All';
+const cfg=k=>S[k]??DEF[k];
+const IC={sound:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6',monitor:'M3 5h18v11H3zM8 20h8M12 16v4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',size:'M5 19L19 5M5 19h6M5 19v-6M19 5h-6M19 5v6',move:'M12 3v18M3 12h18',power:'M12 3v9M6.5 6.5a8 8 0 1011 0',tray:'M3 5h18v10H3zM3 19h18',spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',pin:'M12 17v5M6 3h12l-2 7 3 4H5l3-4z',key:'M2 6h20v12H2zM6 10h1M11 10h1M16 10h2',chat:'M4 5h16v11H9l-5 4z',reset:'M4 4v6h6M4 10a8 8 0 111 7',exit:'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',link:'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',user:'M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-9 15-9 16 0',pad:'M6 8h12a4 4 0 014 4v2a3 3 0 01-5 2l-1-2H8l-1 2a3 3 0 01-5-2v-2a4 4 0 014-4z'};
+const CATIC={All:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',Interface:'M3 4h18v16H3zM9 4v16',Display:'M3 5h18v11H3zM8 20h8M12 16v4','Position & Size':'M12 3v18M3 12h18',Startup:'M12 3v9M6.5 6.5a8 8 0 1011 0',Performance:'M13 3L5 14h6l-1 7 8-11h-6z',Input:'M2 6h20v12H2zM6 10h1M11 10h1M16 10h2',Integrations:'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',Actions:'M12 8a4 4 0 100 8 4 4 0 000-8M12 2v3M12 19v3M2 12h3M19 12h3'};
+const row=(ic,t,d,c,sub)=>`<div class="srow ${sub?'sub':''}"><span class="sic"><svg class="i" viewBox="0 0 24 24"><path d="${IC[ic]}"/></svg></span><div class="stx"><b>${t}</b><small>${d}</small></div><div class="sctl">${c}</div></div>`;
+const tg=k=>`<button class="switch ${cfg(k)?'on':''}" data-tg="${k}" role="switch" aria-checked="${!!cfg(k)}" aria-label="${k}"><i></i></button>`;
+const gs=(k,min,max,step)=>`<input type="range" data-gk="${k}" min="${min}" max="${max}" step="${step}" value="${cfg(k)}"><output>${cfg(k)}</output>`;
+const sel=(k,o)=>dd('g',k,o,cfg(k));
+const SET=()=>({
+ Interface:[row('sound','Button sounds','Play a soft click when you hover over and press buttons.',tg('sound')),row('spark','Reduce animations','Turns off animations in this window to use less CPU.',tg('reduceMotion'))],
+ Display:[row('eye','Show crosshair','Turn the crosshair on or off. You can also use your toggle key.',tg('visible')),row('monitor','Crosshair screen','Choose which screen shows the crosshair.',sel('screenMode',[['mouse','Screen with the mouse'],['primary','Main screen']])),row('expand','Open in full screen','Start the window in full screen. Press F11 to switch any time.',tg('fullscreen'))],
+ 'Position & Size':[row('size','Crosshair size','Makes every crosshair bigger or smaller. 1 is normal.',gs('gscale',.5,2,.05)),row('move','Move left or right','Shift the crosshair in pixels. 0 is the screen centre.',gs('offX',-300,300,1)),row('move','Move up or down','Shift the crosshair in pixels. 0 is the screen centre.',gs('offY',-300,300,1)),row('reset','Centre the crosshair','Put the crosshair back in the middle of the screen.','<button data-act="centre">Centre</button>')],
+ Startup:[row('power','Open when PC starts','Start Crosshair Ggs when you sign in to Windows.',`<button class="switch ${boot?'on':''}" data-act="login" role="switch" aria-checked="${!!boot}" aria-label="Open when PC starts"><i></i></button>`),row('tray','Start in the tray','Open quietly without showing the window.',tg('startHidden')),row('spark','Show splash screen','Show the logo animation while the app opens.',tg('splash'))],
+ Performance:[row('pin','Keep crosshair on top','Brings the crosshair back to the front every second so games can’t cover it.',tg('keepTop'))],
+ Input:[...[['toggle','Show or hide crosshair'],['next','Next crosshair'],['aim','Aim button'],['fire','Fire button (recoil)']].map(([k,n])=>row('key',n,'Click the button, then press a key or mouse button. Esc clears it.',`<button data-bind="${k}">${wait===k?'Press now…':S.keys[k]?.label||'Not set'}</button>`)),row('pad','When aiming','What the crosshair does while the aim button is held.',sel('aimMode',[['off','Do nothing'],['only','Show crosshair'],['hide','Hide crosshair']]))],
+ Integrations:[row('chat','Discord status','Let people on Discord know you’re using Crosshair Ggs.',tg('discord')),row('chat','Our Discord server','Get help, share crosshairs and meet other players.','<button data-act="discord">Join</button>')],
+ Actions:[row('reset','Reset to default settings','Clears your crosshairs, cursor and settings. This cannot be undone.','<button class="danger" data-act="resetask">Reset</button>'),row('exit','Exit app','Close Crosshair Ggs completely and turn the crosshair off.','<button class="danger" data-win="quit">Exit</button>')]
+});
+const anims=['','spin','orbit','pulse','breathe','swing','blink','rainbow'],recoils=['','kick','shake','burst','bounce','expand','twist'];
+function render(){document.body.classList.toggle('rm',S.reduceMotion===true);
+ stopTrain();
+ $('nav').innerHTML='<div class="brand"><img src="dragon.png" alt="">Crosshair Ggs</div>'+Object.keys(icons).map(t=>`<button class="${t===tab?'on':''}" data-tab="${t}"><svg class="i" viewBox="0 0 24 24"><path d="${icons[t]}"/></svg>${t}</button>`).join('')+`<div class="eq"><small>Equipped now</small><div class="eqv">${draw(cur(),3,100)}</div><b>${esc(cur().name)}</b><div class="eqs"><span>${S.list.length} crosshairs</span><span>${S.visible?'● On':'○ Off'}</span></div><div class="eqs"><span>Trained today</span><span>${Math.round((((S.log||{})[new Date().toDateString()])||0)/60)} min</span></div></div>`+'<button class="join" data-act="discord"><img src="join.png" alt="">Join Discord</button>';
+ $('header').innerHTML=`<div><h1>${tab==='Home'?'Ready to dial in?':tab}${tab==='Library'||tab==='Aim Train'?'<img class="mark" src="dragon.png" alt="">':''}</h1><span class="m">Your active crosshair is loaded and synced.</span></div><input id="q" placeholder="Search crosshairs  Ctrl K" value="${esc(query)}"><button data-act="import">⤓ Import code</button><button data-act="bell" aria-label="Notifications" style="padding:4px 8px"><img src="dragon.png" width="30" alt=""></button><button class="switch ${S.visible?'on':''}" data-act="vis" role="switch" aria-checked="${S.visible}" aria-label="Crosshair on or off"><i></i></button>`;
+ $('main').innerHTML=pages[tab]();
+ if(tab==='Cursor')paint();
+ if(S.username)$('#welcome')?.remove();else if(!$('#welcome')){document.body.insertAdjacentHTML('beforeend','<div id="welcome"><img src="dragon.png" alt="" width="160"><h1>Welcome to Crosshair Ggs</h1><p class="m">Enter a username (2–24 characters)</p><input id="wname" maxlength="24" aria-label="Username"><button class="on" data-act="welcome">Continue</button></div>');$('#wname').focus()}
+}
+const saveUser=q=>{const n=$(q).value.trim();if(n.length<2)return $(q).focus();S.username=n;set()};
+const add=o=>{const c={...cur(),image:'',cat:'',saved:false,...o,id:String(Date.now())};S.list.push(c);S.active=c.id};
+const limits={ring2:[0,30],tee:[0,1],len:[0,40],gap:[0,30],thick:[1,12],dot:[0,20],outline:[0,4],opacity:[10,100],scale:[.2,4],rot:[0,360],ring:[0,30],box:[0,30],chev:[0,20],drop:[0,6],glow:[0,1],x:[-50,50],y:[-50,50]};
+const code=()=>{const c=cur(),o={name:c.name,color:c.color,anim:c.anim,recoil:c.recoil,square:c.square,dash:c.dash};for(const k in limits)o[k]=c[k]||0;return 'CH-'+btoa(encodeURIComponent(JSON.stringify(o)))};
+function load(text){
+ const j=JSON.parse(decodeURIComponent(atob(text.trim().replace(/^CH-/,'')))),o={};
+ for(const [k,[a,b]] of Object.entries(limits))o[k]=Math.min(b,Math.max(a,+j[k]||0));
+ add({...o,name:String(j.name||'Imported').slice(0,30),color:/^#[0-9a-f]{6}$/i.test(j.color)?j.color:'#ffffff',anim:anims.includes(j.anim)?j.anim:'',recoil:recoils.includes(j.recoil)?j.recoil:'',square:!!j.square,dash:/^[\d ]{0,12}$/.test(j.dash)?j.dash:''});
+}
+const modal=h=>{$('dialog').innerHTML=h+'<div class="acts"><div></div><button data-act="close">Close</button></div>';$('dialog').showModal()};
+const acts={centre:()=>{S.offX=0;S.offY=0;set()},resetask:()=>modal('<h3>Reset everything?</h3><p class="m">This clears your crosshairs, cursor and settings. It cannot be undone.</p><button class="danger" data-win="reset">Yes, reset</button>'),more:()=>{shown+=120;$('#lib').innerHTML=found()},saveuser:()=>saveUser('#uname'),welcome:()=>saveUser('#wname'),cphoto:()=>$('#cf').click(),ccross:()=>{CU().img=fromCross();set()},login:()=>api.login(!boot).then(v=>{boot=v;render()}),discord:()=>api.discord(),upload:()=>$('#f').click(),close:()=>$('dialog').close(),
+ vis:()=>{S.visible=!S.visible;set()},sound:()=>{S.sound=S.sound===false;set()},
+ new:()=>{add({name:'My crosshair',image:cur().image});tab='Edit';set()},
+ copy:()=>{if(cur().image)return modal('<p>Photo crosshairs can’t be shared as a code.</p>');const c=code();navigator.clipboard.writeText(c);modal(`<div class="chead"><div class="cprev">${draw(cur(),2.5,72)}</div><div><h3>Code copied ✓</h3><span class="m">${esc(cur().name)} · share it with “Import code”</span></div></div><div class="codebox">${c}</div><button class="on wide" data-act="recopy">Copy again</button>`)},
+ recopy:()=>{navigator.clipboard.writeText(code());$('[data-act=recopy]').textContent='Copied ✓'},
+ import:()=>modal('<h3>Import code</h3><input id="code" placeholder="CH-…" style="width:100%"><p class="m" id="err"></p><button class="on" data-act="apply">Import</button>'),
+ apply:()=>{try{load($('#code').value);$('dialog').close();set()}catch{$('#err').textContent='That code is not valid. Copy the whole code and try again.'}},
+ bell:()=>modal('<h3>Notifications</h3><p>Welcome to Crosshair Ggs. Join our Discord for news.</p>')};
+function beep(f,v){if(S?.sound===false)return;audio||=new AudioContext();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.06)}
+document.onmouseover=e=>{const b=e.target.closest('button,[data-use]');if(b&&b!==last&&!game)beep(1800,.025);last=b};
+document.onclick=e=>{
+ if(!e.target.closest('.dd'))document.querySelectorAll('.ddl').forEach(x=>x.hidden=true);
+ const el=e.target.closest('button,[data-use]'),d=el?.dataset;if(!d||el.id==='t')return;
+ beep(900,.07);
+ if(d.tab){tab=d.tab;render()}
+ else if(d.cat){cat=d.cat;shown=120;render()}
+ else if(d.play)play(d.play);
+ else if(d.win){api.win(d.win);if(d.win==='reset')$('dialog').close()}
+ else if(d.dd){const l=el.nextElementSibling,o=l.hidden;document.querySelectorAll('.ddl').forEach(x=>x.hidden=true);l.hidden=!o}
+ else if(d.gv){const [k,v]=d.gv.split('|');S[k]=v;set()}
+ else if(d.sv){const [k,v]=d.sv.split('|');(k==='aimMode'?S:cur())[k]=v;set()}
+ else if(d.tg){S[d.tg]=!cfg(d.tg);set()}
+ else if(d.scat){scat=d.scat;render()}
+ else if(d.opt){const [k,v]=d.opt.split(':');opt[k]=k==='time'?+v:v;render()}
+ else if(d.color){cur().color=d.color;set()}
+ else if(d.cs||d.hp||d.nudge||d.preset||d.do)cursorClick(d);
+ else if(d.act)acts[d.act]();
+ else if(d.save){const c=S.list.find(c=>c.id===d.save);c.saved=!c.saved;set()}
+ else if(d.use){S.active=d.use;S.visible=true;set()}
+ else if(d.del&&S.list.length>1){S.list=S.list.filter(c=>c.id!==d.del);if(!cur())S.active=S.list[0].id;set()}
+ else if(d.bind){wait=d.bind;render();setTimeout(()=>api.capture(wait),200)}
+};
+document.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='wname')return saveUser('#wname');if(e.key==='F11'){e.preventDefault();api.win('full')}if(e.ctrlKey&&e.key==='k'){e.preventDefault();$('#q').focus()}};
+document.onmousedown=e=>e.target.closest?.('.big .stage')?.classList.add('firing');
+document.onmouseup=()=>$('.big .stage')?.classList.remove('firing');
+document.oninput=e=>{
+ if(e.target.id==='q'){query=e.target.value;if(tab!=='Library'){tab='Library';render();$('#q').focus();$('#q').setSelectionRange(query.length,query.length)}else $('#lib').innerHTML=found();return}
+ const ck=e.target.dataset.c;if(ck){CU()[ck]=+e.target.value;e.target.parentElement.querySelector('output').value=e.target.value;paint();return api.set(S)}
+ const gk=e.target.dataset.gk;if(gk){S[gk]=+e.target.value;const o=e.target.parentElement.querySelector('output');if(o)o.value=e.target.value;api.set(S);return}
+ const k=e.target.dataset.k;if(!k)return;
+ cur()[k]=e.target.type==='range'?+e.target.value:e.target.value;
+ const o=e.target.parentElement.querySelector('output');if(o)o.value=e.target.value;
+ $('.stage').innerHTML=draw(cur(),6,tab==='Edit'?460:240);api.set(S);
+};
+document.onchange=e=>{
+ const g=e.target.dataset.g;if(g){S[g]=e.target.value;return set()}
+ if('launch' in e.target.dataset){CU().onLaunch=e.target.checked;return set()}
+ if(e.target.id==='cf'){const f=e.target.files[0];e.target.value='';if(f)loadPhoto(f);return}
+ const s=e.target.dataset.s;
+ if(s){(s==='aimMode'?S:cur())[s]=e.target.value;return set()}
+ if(e.target.id==='name'){cur().name=e.target.value;return set()}
+ if(e.target.id!=='f')return;
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ if(file.size>2e6)return modal('<p>Choose a photo under 2 MB.</p>');
+ const r=new FileReader();r.onload=()=>{add({name:file.name.slice(0,30),image:r.result,scale:1,rot:0,x:0,y:0,opacity:100,anim:'',recoil:''});tab='Edit';set()};r.readAsDataURL(file);
+};
+api.on(s=>{S=s;wait='';if(!game)render()});
+api.login().then(v=>{boot=v;if(S)render()});
+api.get().then(s=>{S=s;
+ if(!S.list.some(c=>c.id==='apexggs')){S.list.unshift({...S.list[0],id:'apexggs',name:'ApexGgs',cat:'Classic',image:'',color:'#ff2a1a',len:0,gap:3,thick:2,dot:6,square:false,outline:1,opacity:100,scale:1,rot:0,x:0,y:0,anim:'',recoil:'',ring:0,ring2:0,box:0,chev:0,drop:0,tee:0,glow:0,dash:'',saved:false});api.set(S)}render();const n=document.createElement('div');n.className='toast';n.innerHTML='<img src="dragon.png" width="36" alt=""> Press <b>F11</b> to enter or leave full screen';document.body.append(n);setTimeout(()=>n.remove(),6000)});
+</script>

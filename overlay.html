@@ -1,0 +1,7 @@
+<!doctype html><style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}svg{display:block}</style><body>
+<script src="draw.js"></script><script>
+let S,L={};
+const vis=()=>{document.body.style.visibility=S&&S.visible&&!L.train&&!(S.aimMode==='hide'&&L.aim)&&!(S.aimMode==='only'&&!L.aim)?'visible':'hidden';document.body.classList.toggle('firing',!!L.fire)};
+const show=s=>{S=s;const c=s.list.find(c=>c.id===s.active);document.body.style.transform=`scale(${s.gscale||1})`;document.body.innerHTML=c?draw(c,1,500):'';vis()};
+api.on(show);api.live(l=>{L=l;vis()});api.get().then(show);
+</script>

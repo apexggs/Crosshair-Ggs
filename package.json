@@ -1,0 +1,54 @@
+{
+ "name": "crosshair-ggs",
+ "productName": "Crosshair Ggs",
+ "version": "1.17.0",
+ "main": "main.js",
+ "author": "Apex ggs",
+ "description": "Free crosshair overlay",
+ "scripts": {
+  "start": "electron .",
+  "build": "electron-builder --win"
+ },
+ "dependencies": {
+  "uiohook-napi": "1.5.4"
+ },
+ "devDependencies": {
+  "electron": "38.2.0",
+  "electron-builder": "26.0.12"
+ },
+ "build": {
+  "appId": "gg.ggs.crosshair",
+  "npmRebuild": false,
+  "files": [
+   "join.png",
+   "*.js",
+   "*.html",
+   "icon.png",
+   "dragon.png",
+   "dragon3d.png",
+   "playgrid.png",
+   "fonts/*",
+   "splash.gif",
+   "!node_modules/uiohook-napi/{libuiohook,src}/**",
+   "!node_modules/uiohook-napi/prebuilds/!(win32-x64)/**",
+   "!node_modules/uiohook-napi/binding.gyp"
+  ],
+  "win": {
+   "target": "nsis",
+   "icon": "icon.png"
+  },
+  "copyright": "Copyright \u00a9 2026 Apex ggs",
+  "nsis": {
+   "oneClick": false,
+   "allowToChangeInstallationDirectory": true,
+   "createDesktopShortcut": true,
+   "runAfterFinish": true,
+   "artifactName": "CrosshairGgs-Setup.${ext}"
+  },
+  "compression": "maximum",
+  "electronLanguages": [
+   "en-US"
+  ],
+  "afterPack": "./scripts/afterPack.js"
+ }
+}
