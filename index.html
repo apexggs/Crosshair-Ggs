@@ -1,0 +1,292 @@
+<!doctype html><meta charset="utf-8"><title>Crosshair Ggs</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' file:">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#f5f5f5;font:14px Inter,system-ui,sans-serif;color-scheme:dark;display:flex}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid #2a2a2a;border-radius:999px;padding:10px 20px;transition:.12s}button:hover{border-color:#888}button:active{transform:scale(.97)}button.on,button.on:hover{background:#f5f5f5;color:#050505;font-weight:600}
+nav{width:248px;flex:none;height:100vh;position:sticky;top:0;background:#0a0a0a;border-right:1px solid #1f1f1f;padding:24px 16px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px 'Space Grotesk';margin:0 4px 24px}.brand img{width:52px}
+nav button{display:flex;gap:12px;align-items:center;border:0;border-radius:12px;padding:12px;color:#a1a1a1}nav button:hover{background:#161616}svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sync{margin-top:auto;border:1px solid #242424;border-radius:14px;padding:14px;background:#0f0f0f}small,.m{color:#a1a1a1}
+.col{flex:1;min-width:0;padding:28px;max-width:1500px}header{display:flex;gap:12px;align-items:center;margin-bottom:20px}header>div{margin-right:auto}h1{font:700 28px 'Space Grotesk';margin:0}h3{font:500 16px 'Space Grotesk';margin:0 0 12px}
+input[type=text],input:not([type]),select{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:999px;padding:11px 18px}input[type=range]{width:100%;accent-color:#f5f5f5}
+.switch{width:64px;height:36px;padding:3px;background:#1c1c1c}.switch i{display:block;width:28px;height:28px;border-radius:50%;background:#777;transition:.2s}.switch.on i{background:#050505;transform:translateX(28px)}
+.top{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.box{background:#0f0f0f;border:1px solid #1f1f1f;border-radius:18px;padding:16px}
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stage{height:240px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#0a0a0a linear-gradient(#ffffff0d 1px,#0000 1px) 0 0/20px 20px}.big .stage{height:480px}
+label{display:block;margin:10px 0}label span{display:flex;justify-content:space-between;color:#a1a1a1}output{font-family:'JetBrains Mono';color:#f5f5f5}
+.acts{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}.acts div{margin-right:auto}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #242424;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:90px}.bars div{flex:1;text-align:center;color:#a1a1a1}.bars i{display:block;background:#666;border-radius:5px;margin-bottom:6px}.bars div:last-child i{background:#f5f5f5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.tile{position:relative;height:120px;display:grid;place-items:center;overflow:hidden;background:#0f0f0f;border:1px solid #1f1f1f;border-radius:14px;cursor:pointer}.tile:hover,.tile.on{border-color:#f5f5f5}.tile:not(:hover) svg *{animation:none!important}.tile button{position:absolute;top:2px;border:0;padding:2px 8px}.tile small{position:absolute;bottom:8px}.add{border-style:dashed}
+#arena{position:relative;height:460px;background:#0f0f0f;border-radius:18px;overflow:hidden;display:grid;place-items:center}#t{position:absolute;width:44px;height:44px;padding:0;background:#f5f5f5}
+dialog{background:#0f0f0f;color:#f5f5f5;border:1px solid #333;border-radius:18px;padding:22px;width:420px}dialog::backdrop{background:#000a}
+.tile{content-visibility:auto}
+#arena{position:fixed;inset:0;height:auto;margin:0;border-radius:0;display:block;z-index:20;background:#0b0b0d;cursor:none;user-select:none;overflow:hidden}.world{position:absolute;inset:0;background:linear-gradient(#ffffff0a 1px,#0000 1px) 0 0/60px 60px,linear-gradient(90deg,#ffffff0a 1px,#0000 1px) 0 0/60px 60px}
+.tg{position:absolute;border-radius:50%;background:radial-gradient(#fff 0 25%,#22e5ff 30%)}.aim{position:absolute;left:0;top:0;pointer-events:none}.hud{position:absolute;top:20px;left:0;right:0;text-align:center;font:700 22px 'Space Grotesk';pointer-events:none}.quit{position:absolute;right:20px;top:14px;cursor:pointer}
+.toast{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;gap:12px;align-items:center;background:#f5f5f5;color:#050505;padding:14px 20px;border-radius:14px}.toast img{filter:invert(1)}
+
+.col{padding-top:28px;margin:0 auto;max-width:1700px}nav .join{margin-top:10px;justify-content:center;border:1px solid #2a2a2a;color:#fff}.join img{width:34px;height:auto;margin-right:8px}
+header h1{display:flex;align-items:center}main{background:url(dragon.png) no-repeat right bottom/0}.mark{display:block;margin:0 0 0 12px;width:56px}
+body{user-select:none}input,textarea{user-select:text}img{-webkit-user-drag:none}::-webkit-scrollbar{display:none}
+select,select::picker(select){appearance:base-select}
+select{display:flex;width:100%;margin-top:6px;align-items:center;justify-content:space-between;cursor:pointer}select:hover,select:open{border-color:#f5f5f5}
+select::picker(select){background:#0f0f0f;border:1px solid #2a2a2a;border-radius:14px;padding:6px;margin-top:6px;box-shadow:0 12px 30px #000c;width:anchor-size(width)}
+option{padding:9px 12px;border-radius:9px;cursor:pointer;color:#a1a1a1}option:hover,option:focus{background:#1c1c1c;color:#fff}option:checked{background:#f5f5f5;color:#050505;font-weight:600}
+.cur{display:grid;grid-template-columns:210px minmax(300px,1fr) 240px;gap:16px;align-items:start}.states{max-height:calc(100vh - 188px);overflow:auto}.states button{display:block;width:100%;text-align:left;margin-bottom:4px;padding:8px 12px;border-radius:10px;color:#777}.states button.sel{color:#fff;border-color:#888}
+#cv{display:block;width:100%;max-width:360px;margin:auto;border-radius:12px;cursor:crosshair;background:repeating-conic-gradient(#222 0 25%,#2c2c2c 0 50%) 0 0/24px 24px}
+.quick{display:grid;grid-template-columns:repeat(3,36px);gap:6px}.quick button{height:36px;padding:0;border-radius:8px}.cur section:last-child>button{display:block;width:100%;margin-top:8px}
+#welcome{position:fixed;inset:0;z-index:9;background:#050505;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}#welcome input{width:280px;text-align:center}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:12px}.presets button{height:48px;padding:0;border-radius:10px;display:grid;place-items:center}.presets img{width:32px;height:32px}
+.presets{max-height:220px;overflow:auto}
+.chead{display:flex;gap:14px;align-items:center}.chead h3{margin:0 0 4px}.cprev{width:72px;height:72px;flex:none;border:1px solid #2a2a2a;border-radius:14px;background:#050505;overflow:hidden}
+.codebox{margin:16px 0 12px;max-height:120px;overflow:auto;padding:12px 14px;background:#050505;border:1px dashed #333;border-radius:12px;font:12px/1.6 'JetBrains Mono',monospace;color:#a1a1a1;word-break:break-all;user-select:text}.wide{width:100%}
+
+.lib{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}.side{position:sticky;top:56px;background:#141414;border-radius:14px;padding:8px}.side button{display:flex;width:100%;justify-content:space-between;border:0;border-radius:8px;padding:9px 10px;color:#aaa}.side button.on{background:#262626;color:#fff;font-weight:600}.side small{display:block;font-size:11px;letter-spacing:.06em;padding:14px 10px 6px;text-transform:uppercase}
+.day{font:700 16px 'Space Grotesk';margin:0 0 10px}.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:22px}.clip{background:#161616;border:1px solid #242424;border-radius:8px;overflow:hidden}.thumb{position:relative;cursor:pointer}.thumb video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;pointer-events:none}.thumb span{position:absolute;right:8px;bottom:8px;background:#000c;border-radius:6px;padding:2px 8px;font:700 12px Inter,sans-serif}.cinfo{padding:10px 12px}.cinfo b{display:block;color:#bbb;margin-bottom:4px}.cinfo small{font-size:12px}.cbar{display:flex;gap:4px;background:#1d1d1d;padding:6px}.cbar button{border:0;border-radius:6px;padding:5px 9px;font-size:13px}.cbar button:last-child{margin-left:auto}
+input[type=number]{width:100px;background:#141414;border:1px solid #333;border-radius:12px;padding:9px 12px}
+.rm *{animation:none!important;transition:none!important}
+.set{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}.scats{position:sticky;top:56px;display:flex;flex-direction:column;gap:4px}.scats button{text-align:left;border-radius:10px;border-color:transparent;background:none}.scats button:hover{background:#161616}.scats button.on{background:#fff}
+.sh{font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;margin:24px 0 10px}.sh:first-child{margin-top:0}.card2{background:#0f0f0f;border:1px solid #1f1f1f;border-radius:16px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #1a1a1a}.srow:first-child{border-top:0}.srow.sub{padding-left:52px;background:#0b0b0b}.sic{width:38px;height:38px;border-radius:10px;background:#181818;display:grid;place-items:center;flex:none;color:#bbb}
+.stx{flex:1;min-width:0}.stx b{display:block;font-weight:600}.stx small{color:#8a8a8a}.sctl{display:flex;align-items:center;gap:10px}.sctl input[type=range]{width:220px}.sctl output{min-width:40px;text-align:right;font-family:'JetBrains Mono',monospace;color:#bbb}.sctl select{max-width:230px}
+button.danger{color:#ff6b6b;border-color:#5a2222}button.danger:hover{background:#2a1111;border-color:#ff6b6b}
+[hidden]{display:none!important}
+body.training>.tb,body.training>nav,body.training>.col{visibility:hidden}body.training>.col *,body.training>nav *{animation:none!important}
+.wc{position:fixed;top:0;left:248px;right:0;z-index:10;display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;background:#050505}.wc button{width:32px;height:32px;padding:0;border-radius:50%;color:#aaa;background:#141414;line-height:1;font-size:13px}.wc button:hover{color:#fff;border-color:#666}.wc button:last-child:hover{background:#c62828;border-color:#c62828}
+.eq{margin-top:auto;border:1px solid #242424;border-radius:16px;background:#0f0f0f;padding:12px;text-align:center}.eq small{color:#8a8a8a;letter-spacing:.1em;text-transform:uppercase;font-size:10px}.eqv{height:96px;display:grid;place-items:center;overflow:hidden}.eq b{display:block;margin-bottom:8px}.eqs{display:flex;justify-content:space-between;color:#9a9a9a;font-size:12px;padding:5px 2px;border-top:1px solid #1c1c1c}
+.scats{background:#0a0a0a;border:1px solid #1f1f1f;border-radius:16px;padding:10px}.scats small{display:block;color:#8a8a8a;letter-spacing:.12em;text-transform:uppercase;font-size:10px;padding:6px 10px 8px}.scats button{display:flex;align-items:center;gap:10px;padding:11px 12px;color:#cfcfcf}.scats button.on{color:#000}.scats .i{width:18px;height:18px}
+.dd{position:relative;display:inline-block}.ddb{display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:190px;background:#141414;border-radius:12px}.ddb i{font-style:normal;color:#888}
+.ddl{position:absolute;right:0;top:calc(100% + 6px);min-width:100%;z-index:30;background:#121212;border:1px solid #333;border-radius:14px;padding:6px;box-shadow:0 14px 40px #000c;max-height:280px;overflow:auto}.ddl button{display:block;width:100%;text-align:left;border:0;border-radius:9px;white-space:nowrap;padding:9px 12px}.ddl button:hover{background:#1e1e1e}.ddl button.on{background:#fff;color:#000}
+.fld{margin:10px 0}.fld>span{display:block;color:#a1a1a1;margin-bottom:6px}.fld .dd,.fld .ddb{width:100%}.fld .ddl{left:0}
+header{flex-wrap:wrap}header h1,header .m{white-space:nowrap}.top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}nav{overflow-y:auto}nav>*{flex-shrink:0}
+@media(max-width:1100px){.cur{grid-template-columns:180px minmax(0,1fr)}.cur>section:last-child{grid-column:1/-1}}
+body{padding-top:40px}nav{top:40px;height:calc(100vh - 40px);box-sizing:border-box}
+.tb{position:fixed;top:0;left:0;right:0;height:40px;z-index:15;display:flex;align-items:center;gap:10px;padding-left:14px;background:#0a0a0a;border-bottom:1px solid #1f1f1f;box-sizing:border-box;-webkit-app-region:drag}
+.tb img{width:22px;height:22px}.tb span{font:700 14px 'Space Grotesk',sans-serif}.tbb{margin:0 8px 0 auto;display:flex;align-items:center;gap:6px;padding:3px;background:#141414;border:1px solid #262626;border-radius:999px;-webkit-app-region:no-drag}
+.tbb button{width:30px;height:26px;padding:0;border:0;border-radius:999px;background:transparent;color:#a8a8a8;display:grid;place-items:center;transition:background .2s,color .2s}
+.tbb button[data-win=min]:hover{background:#f5b83d;color:#141414}.tbb button[data-win=max]:hover{background:#3fcf6e;color:#06210f}.tbb button[data-win=close]:hover{background:#ff453a;color:#fff}
+.tbb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;pointer-events:none}
+#vmeter{display:flex;align-items:center;gap:12px;margin-right:14px}
+#vbadge{min-width:62px;text-align:center;font-size:11px;padding:4px 8px;border-radius:6px;background:#2a2a2a;color:#999}
+#vmeter.live #vbadge{background:#fff;color:#111}
+#vbars{display:flex;align-items:center;gap:3px;height:34px}
+#vbars i{width:4px;height:3px;border-radius:2px;background:#444}
+#vmeter.live #vbars i{background:#fff}
+</style>
+<body><div class="tb"><img src="icon.png" alt=""><span>Crosshair Ggs</span><div class="tbb"><button data-win="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button><button data-win="max" aria-label="Maximize" title="Maximize"><svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5"/></svg></button><button data-win="close" aria-label="Close" title="Close"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></button></div></div><nav></nav><div class="col"><header></header><main></main></div><dialog></dialog><input type="file" id="f" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" id="cf" accept="image/*" hidden>
+<script src="keydraw.js"></script><script src="overlayui.js"></script>
+<script src="cursorui.js"></script><script src="draw.js"></script><script src="three.min.js"></script><script src="train.js"></script><script src="aim3d.js"></script><script src="macropage.js"></script>
+<script>
+let shown=120,boot=false,S,tab='Home',cat='All',query='',wait='',game=0,audio,last;
+const $=q=>document.querySelector(q),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const cur=()=>S.list.find(c=>c.id===S.active),set=()=>{api.set(S);render()};
+const icons={Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Library:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',Files:'M3 6h6l2 2h10v11H3zM10 11l5 2.5-5 2.5z','Resolution':'M3 4h18v13H3zM8 21h8M7 13l3-3M7 13v-3M7 13h3M17 8l-3 3M17 8v3M17 8h-3',Cursor:'M5 3l14 8-6 2-3 6z',Edit:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',Macro:'M2 6h20v12H2zM7 10l3 2-3 2M13 14h4','Aim Train':'M12 4a8 8 0 100 16 8 8 0 000-16M12 1v6M12 17v6M1 12h6M17 12h6',Profile:'M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-9 15-9 16 0',Settings:'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4'};
+const kind=c=>c.cat||(c.recoil?'Recoil':c.anim?'Animated':c.image?'Photos':'Classic');
+const card=c=>`<div class="tile ${c.id===S.active?'on':''}" data-use="${c.id}">${draw(c,2.6,110)}<button style="right:4px" data-save="${c.id}" aria-label="Save">${c.saved?'★':'☆'}</button><button style="left:4px" data-del="${c.id}" aria-label="Delete">×</button><small>${esc(c.name)}</small></div>`;
+const newTile='<button class="tile add" data-act="new">＋ New crosshair</button>';
+const slider=(k,n,min,max,step=1)=>`<label><span>${n}<output>${cur()[k]}</output></span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${cur()[k]}"></label>`;
+const dd=(a,k,o,v)=>`<div class="dd"><button class="ddb" data-dd="1">${esc(o.find(x=>x[0]===v)?.[1]??v)}<i>▾</i></button><div class="ddl" hidden>${o.map(([x,t])=>`<button class="${x===v?'on':''}" data-${a}v="${k}|${x}">${t}</button>`).join('')}</div></div>`;
+const pick=(k,n,v,o)=>`<div class="fld"><span>${n}</span>${dd('s',k,o.map(x=>[x,x||'none']),v)}</div>`;
+const week=()=>{const d=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*864e5)),v=d.map(x=>(S.log||{})[x.toDateString()]||0),max=Math.max(1,...v);return `<div class="bars">${d.map((x,i)=>`<div title="${(v[i]/60).toFixed(1)} min"><i style="height:${3+v[i]/max*60}px"></i>${'SMTWTFS'[x.getDay()]}</div>`).join('')}</div>`};
+const found=()=>S.list.filter(c=>(cat==='All'||(cat==='Saved'?c.saved:kind(c)===cat))&&c.name.toLowerCase().includes(query.toLowerCase())).slice(0,shown).map(card).join('')+newTile;
+const pages={
+Home:()=>{const c=cur(),sv=S.list.filter(x=>x.saved),list=(sv.length?sv:S.list).slice(0,4);return `<div class="top"><section class="box"><div class="edit"><div class="stage">${draw(c,6,240)}</div><div>${slider('scale','Size',.2,4,.05)+slider('gap','Gap',0,30)+slider('thick','Thickness',1,12)+slider('opacity','Opacity',10,100)}</div></div><div class="acts"><div><small>Active crosshair</small><h3>${esc(c.name)}</h3></div><button data-act="copy">Copy code</button><button class="on" data-tab="Edit">Edit</button></div></section>
+<div><section class="box"><h3>Today’s training</h3>${lines()}</section><section class="box" style="margin-top:12px"><h3>Last 7 days</h3>${week()}</section></div></div><div class="acts"><div><h3>Saved crosshairs</h3></div><button data-tab="Library">Manage</button></div><div class="grid" style="margin-top:8px">${list.map(card).join('')}${newTile}</div>`},
+Library:()=>`<div class="acts" style="margin:0 0 16px">${['All','Saved','Classic','Tactical','Neon','Animated','Recoil','Bullet drop','Photos'].map(n=>`<button class="${n===cat?'on':''}" data-cat="${n}">${n}</button>`).join('')}<button data-act="upload">Upload photo</button></div><div class="grid" id="lib">${found()}</div><div class="acts"><div></div><button data-act="more">Show more</button></div>`,
+Edit:()=>{const c=cur();return `<div class="top big"><section class="box"><div class="stage" title="Hold to test recoil">${draw(c,6,460)}</div></section><section class="box"><input id="name" value="${esc(c.name)}" maxlength="30" aria-label="Name" style="width:100%">
+${c.image?slider('size','Photo size',8,200):`<label><span>Color</span><input type="color" data-k="color" value="${c.color}"></label><div class="acts">${['#ffffff','#ff2a1a','#38ff6a','#22e5ff','#ffe600','#ff4fd8','#a66bff','#ff8a1e'].map(v=>`<button data-color="${v}" aria-label="${v}" style="background:${v};width:30px;height:30px;padding:0"></button>`).join('')}</div>`+slider('len','Arm length',0,40)+slider('gap','Gap',0,30)+slider('thick','Thickness',1,12)+slider('dot','Dot',0,20)+slider('outline','Outline',0,4,.5)}
+${slider('scale','Size',.2,4,.05)+slider('rot','Rotation',0,360)+slider('opacity','Opacity',10,100)}${pick('anim','Animation',c.anim,anims)}${pick('recoil','Recoil',c.recoil,recoils)}<div class="acts"><button data-act="new">Duplicate</button><button data-act="copy">Copy code</button><button class="on" data-tab="Home">Done</button></div></section></div>`},
+'Aim Train':()=>trainPage(),
+Macro:()=>macroPage(),
+Files:()=>{loadFiles();return `<div class="acts" style="margin:0 0 16px"><div></div><button class="${recOn?'danger':'on'}" data-rec="toggle">${recOn?'■ Stop recording':'● Start recording'}</button><button data-rec="save">✂ Save replay</button></div><div class="lib"><aside class="side" id="side"></aside><div id="clips"></div></div>`},
+'Resolution':()=>resPage(),
+Cursor:()=>cursorPage(),
+Profile:()=>`<section class="box" style="text-align:center"><img src="dragon.png" width="230" alt="Crosshair Ggs"><h1>${esc(S.username||'')}</h1><p><input id="uname" value="${esc(S.username||'')}" maxlength="24" aria-label="Username"> <button data-act="saveuser">Save username</button></p><p class="m">Owner: Apex ggs</p><p>${S.list.length} crosshairs · ${S.list.filter(c=>c.saved).length} saved</p><button class="on" data-act="discord"><img src="join.png" alt="" style="width:30px;vertical-align:middle;margin-right:8px;filter:invert(1)">Join Discord</button></section>`,
+Settings:()=>{const sec={...SET(),Overlays:[overlayTab()],'App Audio':[audioTab()]},names=['All',...Object.keys(sec)];return `<div class="set"><div class="scats"><small>Categories</small>${names.map(n=>`<button class="${n===scat?'on':''}" data-scat="${n}"><svg class="i" viewBox="0 0 24 24"><path d="${CATIC[n]}"/></svg>${n}</button>`).join('')}</div><div>${Object.entries(sec).filter(([n])=>scat==='All'||n===scat).map(([n,r])=>`<h3 class="sh">${n}</h3><div class="card2">${r.join('')}</div>`).join('')}</div></div>`}};
+let ftab='All',recOn=false,recDir='';
+const isFav=f=>(S.favs||[]).includes(f.name);
+const KINDS={All:()=>true,Replays:f=>f.name.includes('Replay'),Recordings:f=>f.name.includes('Recording'),Favorites:isFav};
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+' h ago':Math.floor(m/1440)+' d ago'};
+const dayName=t=>{const d=new Date(t).toDateString();return d===new Date().toDateString()?'Today':d===new Date(Date.now()-864e5).toDateString()?'Yesterday':d};
+const clip=f=>{const n=esc(f.name),b=(a,t,c='')=>`<button class="${c}" data-rec="${a}" data-name="${n}">${t}</button>`;return `<div class="clip"><div class="thumb" data-rec="play" data-name="${n}" title="${n}"><video data-src="${f.url}" preload="none" muted></video><span></span></div><div class="cinfo"><b>${n.replace(/\.mp4$/,'')}</b><small>🖵 On Device · ${(f.size/1048576).toFixed(1)} MB · ✂ ${ago(f.time)}</small></div><div class="cbar">${b('play','▶ Play')}${b('show','Show in folder')}${b('fav',isFav(f)?'★':'☆')}${b('delete','🗑','danger')}</div></div>`};
+let seen;
+async function loadFiles(){
+ const all=await api.rec('list'),el=$('#clips');if(!el)return;
+ $('#side').innerHTML=Object.entries(KINDS).map(([k,f])=>`<button class="${k===ftab?'on':''}" data-ftab="${k}">${k}<span>${all.filter(f).length}</span></button>`).join('')+`<small>Import</small><button data-rec="folder">Browse your PC</button><small>PC storage</small><small>${(all.reduce((a,f)=>a+f.size,0)/1073741824).toFixed(2)} GB used by clips</small>`;
+ const days={};all.filter(KINDS[ftab]).forEach(f=>(days[dayName(f.time)]||=[]).push(f));
+ el.innerHTML=Object.entries(days).map(([d,l])=>`<h3 class="day">${d}</h3><div class="clips">${l.map(clip).join('')}</div>`).join('')||'<p class="m">No clips yet. Turn on Instant replay in Settings, then press your shortcut.</p>';
+ // show the clip's length, and use its last frame as the thumbnail
+ seen?.disconnect();seen=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){const v=x.target;seen.unobserve(v);v.preload='metadata';v.src=v.dataset.src}}),{rootMargin:'200px'});
+ el.querySelectorAll('video').forEach(v=>{seen.observe(v);v.onloadedmetadata=()=>{const t=Math.round(v.duration);v.nextElementSibling.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');v.currentTime=Math.max(0,v.duration-.1)}});
+}
+const DEF={replayAudio:'all',replayApps:{},replayOver:'off',replayOverType:'qwerty',recOverType:'qwerty',replayOverSize:'1',recAudio:'all',recApps:{},recOver:'off',recOverSize:'1',replayOn:false,replayLen:'30',replayRes:'1080',replayFps:'60',replayQ:'high',recRes:'1080',recFps:'60',recQ:'high',replayStretch:false,recStretch:false,replaySys:true,replayMic:false,replayMicName:'',recSys:true,recMic:false,recMicName:'',clipSound:true,gameMenu:true,sound:true,visible:true,fullscreen:true,screenMode:'mouse',gscale:1,offX:0,offY:0,startHidden:false,splash:true,reduceMotion:false,keepTop:true,discord:true,rpcName:true,rpcButton:true,aimMode:'off',macroOn:false};
+let scat='All';
+const cfg=k=>S[k]??DEF[k];
+const IC={sound:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6',monitor:'M3 5h18v11H3zM8 20h8M12 16v4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',size:'M5 19L19 5M5 19h6M5 19v-6M19 5h-6M19 5v6',move:'M12 3v18M3 12h18',power:'M12 3v9M6.5 6.5a8 8 0 1011 0',tray:'M3 5h18v10H3zM3 19h18',spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',pin:'M12 17v5M6 3h12l-2 7 3 4H5l3-4z',key:'M2 6h20v12H2zM6 10h1M11 10h1M16 10h2',chat:'M4 5h16v11H9l-5 4z',reset:'M4 4v6h6M4 10a8 8 0 111 7',exit:'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',link:'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',user:'M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-9 15-9 16 0',pad:'M6 8h12a4 4 0 014 4v2a3 3 0 01-5 2l-1-2H8l-1 2a3 3 0 01-5-2v-2a4 4 0 014-4z'};
+const CATIC={Overlays:'M2 6h20v12H2zM6 10h1M11 10h1M16 10h2','App Audio':'M4 10v4h4l5 5V5L8 10zM16 9a4 4 0 010 6',All:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',Interface:'M3 4h18v16H3zM9 4v16',Display:'M3 5h18v11H3zM8 20h8M12 16v4','Position & Size':'M12 3v18M3 12h18',Startup:'M12 3v9M6.5 6.5a8 8 0 1011 0','Instant Replay':'M4 4v6h6M4 10a8 8 0 111 7',Recording:'M3 6h12v12H3zM15 10l6-3v10l-6-3',Performance:'M13 3L5 14h6l-1 7 8-11h-6z',Input:'M2 6h20v12H2zM6 10h1M11 10h1M16 10h2',Integrations:'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',Actions:'M12 8a4 4 0 100 8 4 4 0 000-8M12 2v3M12 19v3M2 12h3M19 12h3'};
+const row=(ic,t,d,c,sub)=>`<div class="srow ${sub?'sub':''}"><span class="sic"><svg class="i" viewBox="0 0 24 24"><path d="${IC[ic]}"/></svg></span><div class="stx"><b>${t}</b><small>${d}</small></div><div class="sctl">${c}</div></div>`;
+const tg=k=>`<button class="switch ${cfg(k)?'on':''}" data-tg="${k}" role="switch" aria-checked="${!!cfg(k)}" aria-label="${k}"><i></i></button>`;
+const gs=(k,min,max,step)=>`<input type="range" data-gk="${k}" min="${min}" max="${max}" step="${step}" value="${cfg(k)}"><output>${cfg(k)}</output>`;
+const sel=(k,o)=>dd('g',k,o,cfg(k));
+let mics=[];
+const recSets=()=>{
+ const RES=[['native','Screen size'],['1440','1440p'],['1080','1080p'],['720','720p']],FPS=[['30','30 FPS'],['60','60 FPS']],Q=[['low','Low'],['medium','Medium'],['high','High'],['ultra','Ultra'],['max','Maximum']];
+ const key=(k,t)=>row('key',t,'Click the button, then press the shortcut. Esc clears it.',`<button data-bind="${k}">${wait===k?'Press now…':S.keys[k]?.label||'Not set'}</button>`);
+ const video=p=>[row('expand','Stretched Resolution Scaling','Removes black side bars and stretches 4:3 gameplay to 16:9.',tg(p+'Stretch')),row('monitor','Resolution','Output size.',sel(p+'Res',RES)),row('spark','Frame rate','60 is smoother.',sel(p+'Fps',FPS)),row('size','Quality','Higher makes bigger files.',sel(p+'Q',Q))];
+ const audio=p=>[row('sound','PC sound (output)','Records your Windows default output device.',tg(p+'Sys')),row('chat','Microphone','Add your voice to the video.',tg(p+'Mic')),row('chat','Microphone input','Which mic to use.',sel(p+'MicName',[['','Windows default'],...mics.map(m=>[esc(m),esc(m)])]))];
+ const folder=row('link','Output folder',esc(S.recDir||recDir),'<button data-act="recdir">Change</button>');
+ return {'Instant Replay':[row('eye','Instant replay','Keeps the last moments of your screen ready to save.',tg('replayOn')),key('replay','Save instant replay'),row('reset','Replay length','How much is saved.',sel('replayLen',[['15','15 seconds'],['30','30 seconds (default)'],['60','1 minute'],['120','2 minutes'],['180','3 minutes'],['300','5 minutes']])),...video('replay'),...audio('replay'),row('sound','Voice clip','Say your phrase to save the instant replay. Works only while Instant replay is on.',tg('voiceOn')),row('pad','Voice phrases','Type a phrase and press Enter. Up to 5, English words.',`<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;width:min(300px,30vw)"><input data-vadd maxlength="40" aria-label="Add a voice phrase" placeholder="${words().length<5?'Type and press Enter':'5 of 5 added'}" ${words().length<5?'':'disabled'}><div style="display:flex;flex-wrap:nowrap;gap:5px;justify-content:flex-end;width:100%;min-width:0">${words().map((w,i)=>`<span style="display:inline-flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;padding:3px 3px 3px 9px;font-size:12px;white-space:nowrap;border:1px solid #2e2e2e;border-radius:999px;background:#161616" title="${w.replace(/'/g,'&#39;')}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${w}</span><button data-vdel="${i}" aria-label="Remove ${w.replace(/'/g,'&#39;')}" title="Remove" style="flex:none;width:16px;height:16px;padding:0;border:0;border-radius:50%;line-height:1">×</button></span>`).join('')}</div></div>`),row('sound','Test microphone',`<span id="vstat" aria-live="polite">Press Test, then say each phrase twice (30 seconds).</span>`,'<div id="vmeter"><b id="vbadge">OFF</b><span id="vbars">'+'<i></i>'.repeat(24)+'</span></div><button data-voicetest>Test</button>'),row('sound','Notification sound','Play a sound when a clip is saved or recording changes.',tg('clipSound')),row('pad','Game popup','Show your shortcuts when a game opens.',tg('gameMenu')),folder],
+  Recording:[key('record','Start or stop recording'),...video('rec'),...audio('rec'),folder]};
+};
+const SET=()=>({
+ Interface:[row('sound','Button sounds','Play a soft click when you hover over and press buttons.',tg('sound')),row('spark','Reduce animations','Turns off animations in this window to use less CPU.',tg('reduceMotion'))],
+ Display:[row('eye','Show crosshair','Turn the crosshair on or off. You can also use your toggle key.',tg('visible')),row('monitor','Crosshair screen','Choose which screen shows the crosshair.',sel('screenMode',[['mouse','Screen with the mouse'],['primary','Main screen']]))],
+ 'Position & Size':[row('size','Crosshair size','Makes every crosshair bigger or smaller. 1 is normal.',gs('gscale',.5,2,.05)),row('move','Move left or right','Shift the crosshair in pixels. 0 is the screen centre.',gs('offX',-300,300,1)),row('move','Move up or down','Shift the crosshair in pixels. 0 is the screen centre.',gs('offY',-300,300,1)),row('reset','Centre the crosshair','Put the crosshair back in the middle of the screen.','<button data-act="centre">Centre</button>')],
+ Startup:[row('power','Open when PC starts','Start Crosshair Ggs when you sign in to Windows.',`<button class="switch ${boot?'on':''}" data-act="login" role="switch" aria-checked="${!!boot}" aria-label="Open when PC starts"><i></i></button>`),row('tray','Start in the tray','Open quietly without showing the window.',tg('startHidden')),row('spark','Show splash screen','Show the logo animation while the app opens.',tg('splash'))],
+ ...recSets(),
+ Performance:[row('pin','Keep crosshair on top','Brings the crosshair back to the front every second so games can’t cover it.',tg('keepTop'))],
+ Input:[...[['toggle','Show or hide crosshair'],['next','Next crosshair'],['aim','Aim button'],['fire','Fire button (recoil)']].map(([k,n])=>row('key',n,'Click the button, then press a key or mouse button. Esc clears it.',`<button data-bind="${k}">${wait===k?'Press now…':S.keys[k]?.label||'Not set'}</button>`)),row('pad','When aiming','What the crosshair does while the aim button is held.',sel('aimMode',[['off','Do nothing'],['only','Show crosshair'],['hide','Hide crosshair']]))],
+ Integrations:[row('chat','Discord status','Let people on Discord know you’re using Crosshair Ggs.',tg('discord')),row('chat','Our Discord server','Get help, share crosshairs and meet other players.','<button data-act="discord">Join</button>')],
+ Actions:[row('reset','Reset to default settings','Clears your crosshairs, cursor and settings. This cannot be undone.','<button class="danger" data-act="resetask">Reset</button>'),row('key','Keys do not work inside a game','Some games block keys for normal apps. Restart as administrator, then try again.','<button data-win="admin">Restart as admin</button>'),row('exit','Exit app','Close Crosshair Ggs completely and turn the crosshair off.','<button class="danger" data-win="quit">Exit</button>')]
+});
+const anims=['','spin','orbit','pulse','breathe','swing','blink','rainbow'],recoils=['','kick','shake','burst','bounce','expand','twist'];
+function render(){document.body.classList.toggle('rm',S.reduceMotion===true);
+ stopTrain();
+ api.tab(tab);$('nav').innerHTML=Object.keys(icons).map(t=>`<button class="${t===tab?'on':''}" data-tab="${t}"><svg class="i" viewBox="0 0 24 24"><path d="${icons[t]}"/></svg>${t}</button>`).join('')+`<div class="eq"><small>Equipped now</small><div class="eqv">${draw(cur(),3,100)}</div><b>${esc(cur().name)}</b><div class="eqs"><span>${S.list.length} crosshairs</span><span>${S.visible?'● On':'○ Off'}</span></div><div class="eqs"><span>Trained today</span><span>${Math.round((((S.log||{})[new Date().toDateString()])||0)/60)} min</span></div></div>`+'<button class="join" data-act="discord"><img src="join.png" alt="">Join Discord</button>';
+ $('header').innerHTML=`<div><h1>${tab==='Home'?'Ready to dial in?':tab}${tab==='Library'||tab==='Aim Train'?'<img class="mark" src="dragon.png" alt="">':''}</h1><span class="m">Your active crosshair is loaded and synced.</span></div><input id="q" placeholder="Search crosshairs  Ctrl K" value="${esc(query)}"><button data-act="import">⤓ Import code</button><button data-act="bell" aria-label="Notifications" style="padding:4px 8px"><img src="dragon.png" width="30" alt=""></button><button class="switch ${S.visible?'on':''}" data-act="vis" role="switch" aria-checked="${S.visible}" aria-label="Crosshair on or off"><i></i></button>`;
+ $('main').innerHTML=pages[tab]();
+ if(tab==='Cursor')paint();
+ if(S.username)$('#welcome')?.remove();else if(!$('#welcome')){document.body.insertAdjacentHTML('beforeend','<div id="welcome"><img src="dragon.png" alt="" width="160"><h1>Welcome to Crosshair Ggs</h1><p class="m">Enter a username (2–24 characters)</p><input id="wname" maxlength="24" aria-label="Username"><button class="on" data-act="welcome">Continue</button></div>');$('#wname').focus()}
+}
+const saveUser=q=>{const n=$(q).value.trim();if(n.length<2)return $(q).focus();S.username=n;set()};
+const add=o=>{const c={...cur(),image:'',cat:'',saved:false,...o,id:String(Date.now())};S.list.push(c);S.active=c.id};
+const limits={ring2:[0,30],tee:[0,1],len:[0,40],gap:[0,30],thick:[1,12],dot:[0,20],outline:[0,4],opacity:[10,100],scale:[.2,4],rot:[0,360],ring:[0,30],box:[0,30],chev:[0,20],drop:[0,6],glow:[0,1],x:[-50,50],y:[-50,50]};
+const code=()=>{const c=cur(),o={name:c.name,color:c.color,anim:c.anim,recoil:c.recoil,square:c.square,dash:c.dash};for(const k in limits)o[k]=c[k]||0;return 'CH-'+btoa(encodeURIComponent(JSON.stringify(o)))};
+function load(text){
+ const j=JSON.parse(decodeURIComponent(atob(text.trim().replace(/^CH-/,'')))),o={};
+ for(const [k,[a,b]] of Object.entries(limits))o[k]=Math.min(b,Math.max(a,+j[k]||0));
+ add({...o,name:String(j.name||'Imported').slice(0,30),color:/^#[0-9a-f]{6}$/i.test(j.color)?j.color:'#ffffff',anim:anims.includes(j.anim)?j.anim:'',recoil:recoils.includes(j.recoil)?j.recoil:'',square:!!j.square,dash:/^[\d ]{0,12}$/.test(j.dash)?j.dash:''});
+}
+const modal=h=>{$('dialog').innerHTML=h+'<div class="acts"><div></div><button data-act="close">Close</button></div>';$('dialog').showModal()};
+let info=null,resMsg='';
+const loadRes=()=>api.res('info').then(i=>{info=i;if(i.msg)resMsg=i.msg;if(S&&!game&&tab==='Resolution')render()});
+api.onRes(()=>{if(tab==='Resolution')loadRes();else info=null});
+function resPage(){
+ if(!info){loadRes();return '<p class="m">Reading your display…</p>'}
+ if(!info.cur)return `<p class="m">${esc(info.msg||'')}</p>`;
+ const c=info.cur,list=[...new Set([...info.modes.map(m=>m.w+'x'+m.h),...(S.resCustom||[])])].sort((a,b)=>parseInt(b)-parseInt(a));
+ const size=S.resSize||c.w+'x'+c.h,[w,h]=size.split('x').map(Number),rates=[...new Set(info.modes.filter(m=>m.w===w&&m.h===h).map(m=>String(m.hz)))].sort((a,b)=>b-a);
+ if(!rates.length)rates.push(String(c.hz));
+ const hz=rates.includes(S.resHz)?S.resHz:rates[0];
+ return `<h3 class="sh">Display</h3><div class="card2">${[
+  row('power','Custom resolution',`Now: ${c.w} × ${c.h} at ${c.hz} Hz. Turn off to return to your Windows setting.`,`<button class="switch ${info.on?'on':''}" data-act="resToggle" aria-label="Custom resolution"><i></i></button>`),
+  row('monitor','Resolution','Modes your screen offers, plus your saved ones.',dd('g','resSize',list.map(v=>[v,v.replace('x',' × ')]),size)),
+  row('spark','Refresh rate','Rates available for this resolution.',dd('g','resHz',rates.map(v=>[v,v+' Hz']),hz)),
+  row('expand','Adjust desktop size and position','Full-screen stretches the picture and removes the black side bars.',dd('g','resFix',[['1','Full-screen'],['0','Aspect ratio'],['2','No scaling']],S.resFix||'1')),
+  row('monitor','Apply','You have 15 seconds to keep the new mode.','<button class="on" data-act="resApply">Apply</button>')].join('')}</div>
+ <h3 class="sh">My resolution</h3><div class="card2">${row('size','Add your own','Width × height. Saved to the list above.',`<input type="number" id="rw" placeholder="1440"><span>×</span><input type="number" id="rh" placeholder="1080"><button data-act="resAdd">Save</button>`)}</div><p class="m">${esc(resMsg)}</p>`;
+}
+const applyRes=async()=>{
+ const c=info.cur,[w,h]=(S.resSize||c.w+'x'+c.h).split('x').map(Number),rates=info.modes.filter(m=>m.w===w&&m.h===h).map(m=>m.hz);
+ const hz=rates.includes(+S.resHz)?+S.resHz:rates.length?Math.max(...rates):c.hz;
+ const r=await api.res('apply',{w,h,hz,fix:S.resFix??1});resMsg=r.msg||'';await loadRes();
+ if(r.ok)modal('<h3>Keep this resolution?</h3><p class="m">It goes back automatically in 15 seconds.</p><button class="on" data-act="resKeep">Keep</button> <button data-act="resOff">Revert</button>');
+};
+const acts={resApply:applyRes,resToggle:()=>info.on?api.res('off').then(loadRes):applyRes(),resKeep:()=>{api.res('keep');$('dialog').close()},resOff:()=>{$('dialog').close();api.res('off').then(loadRes)},
+ resAdd:()=>{const w=+$('#rw').value,h=+$('#rh').value;if(!(w>=640&&w<=7680&&h>=480&&h<=4320))return;const v=w+'x'+h;S.resCustom=[...new Set([...(S.resCustom||[]),v])];S.resSize=v;set()},recdir:()=>api.rec('pick').then(d=>{if(d){S.recDir=d;set()}}),centre:()=>{S.offX=0;S.offY=0;set()},resetask:()=>modal('<h3>Reset everything?</h3><p class="m">This clears your crosshairs, cursor and settings. It cannot be undone.</p><button class="danger" data-win="reset">Yes, reset</button>'),more:()=>{shown+=120;$('#lib').innerHTML=found()},saveuser:()=>saveUser('#uname'),welcome:()=>saveUser('#wname'),cphoto:()=>$('#cf').click(),ccross:()=>{CU().img=fromCross();set()},login:()=>api.login(!boot).then(v=>{boot=v;render()}),discord:()=>api.discord(),upload:()=>$('#f').click(),close:()=>$('dialog').close(),
+ vis:()=>{S.visible=!S.visible;set()},sound:()=>{S.sound=S.sound===false;set()},
+ new:()=>{add({name:'My crosshair',image:cur().image});tab='Edit';set()},
+ copy:()=>{if(cur().image)return modal('<p>Photo crosshairs can’t be shared as a code.</p>');const c=code();navigator.clipboard.writeText(c);modal(`<div class="chead"><div class="cprev">${draw(cur(),2.5,72)}</div><div><h3>Code copied ✓</h3><span class="m">${esc(cur().name)} · share it with “Import code”</span></div></div><div class="codebox">${c}</div><button class="on wide" data-act="recopy">Copy again</button>`)},
+ recopy:()=>{navigator.clipboard.writeText(code());$('[data-act=recopy]').textContent='Copied ✓'},
+ import:()=>modal('<h3>Import code</h3><input id="code" placeholder="CH-…" style="width:100%"><p class="m" id="err"></p><button class="on" data-act="apply">Import</button>'),
+ apply:()=>{try{load($('#code').value);$('dialog').close();set()}catch{$('#err').textContent='That code is not valid. Copy the whole code and try again.'}},
+ bell:()=>modal('<h3>Notifications</h3><p>Welcome to Crosshair Ggs. Join our Discord for news.</p>')};
+function beep(f,v){if(S?.sound===false)return;audio||=new AudioContext();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.06)}
+document.onmouseover=e=>{const b=e.target.closest('button,[data-use]');if(b&&b!==last&&!game)beep(1800,.025);last=b};
+document.onclick=e=>{
+ if(!e.target.closest('.dd'))document.querySelectorAll('.ddl').forEach(x=>x.hidden=true);
+ const el=e.target.closest('button,[data-use],[data-rec]'),d=el?.dataset;if(!d||el.id==='t')return;
+ beep(900,.07);
+ if(d.rec==='fav'){const a=S.favs||[];S.favs=a.includes(d.name)?a.filter(n=>n!==d.name):[...a,d.name];set()}
+ else if(d.rec){api.rec(d.rec,d.name).then(()=>{if(d.rec==='delete')loadFiles()})}
+ else if(d.ftab){ftab=d.ftab;render()}
+ else if(d.tab){tab=d.tab;render()}
+ else if(d.cat){cat=d.cat;shown=120;render()}
+ else if(d.play)play(d.play);
+ else if(d.win){api.win(d.win);if(d.win==='reset')$('dialog').close()}
+ else if(d.dd){const l=el.nextElementSibling,o=l.hidden;document.querySelectorAll('.ddl').forEach(x=>x.hidden=true);l.hidden=!o}
+ else if(d.gv){const [k,v]=d.gv.split('|');S[k]=v;set()}
+ else if(d.sv){const [k,v]=d.sv.split('|');(k==='aimMode'?S:cur())[k]=v;set()}
+ else if(d.tg){S[d.tg]=!cfg(d.tg);set()}
+ else if(d.scat){scat=d.scat;render()}
+ else if(d.opt){const [k,v]=d.opt.split(':');opt[k]=k==='time'?+v:v;render()}
+ else if(d.color){cur().color=d.color;set()}
+ else if(d.cs||d.hp||d.nudge||d.preset||d.do)cursorClick(d);
+ else if(d.act)acts[d.act]();
+ else if(d.save){const c=S.list.find(c=>c.id===d.save);c.saved=!c.saved;set()}
+ else if(d.use){S.active=d.use;S.visible=true;set()}
+ else if(d.del&&S.list.length>1){S.list=S.list.filter(c=>c.id!==d.del);if(!cur())S.active=S.list[0].id;set()}
+ else if(d.bind){wait=d.bind;render();setTimeout(()=>api.capture(wait),200)}
+};
+document.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='wname')return saveUser('#wname');if(e.key==='F11'){e.preventDefault();api.win('full')}if(e.ctrlKey&&e.key==='k'){e.preventDefault();$('#q').focus()}};
+document.onmousedown=e=>e.target.closest?.('.big .stage')?.classList.add('firing');
+document.onmouseup=()=>$('.big .stage')?.classList.remove('firing');
+let vmsg='';
+const showVoice=()=>{for(const id of ['#vstat']){const el=$(id);if(el&&vmsg&&el.textContent!==vmsg)el.textContent=vmsg}};
+// live microphone bars: the mic is opened only while voice clip (or a test) is on and the bars are on screen
+let testUntil=0,micOn=null,micBusy=false,micError='';const levels=Array(24).fill(0);
+const stopMic=()=>{micOn?.stream.getTracks().forEach(t=>t.stop());micOn?.ctx.close();micOn=null;levels.fill(0)};
+async function startMic(){
+ micBusy=true;
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true}),ctx=new AudioContext(),an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);ctx.resume();micOn={stream,ctx,an,buf:new Float32Array(1024)};micError=''}
+ catch(e){micError='NO MIC'}
+ micBusy=false;
+}
+setInterval(()=>{
+ const box=$('#vmeter'),testing=Date.now()<testUntil,on=testing||!!(S?.voiceOn&&S.replayOn),want=!!box&&on&&!document.hidden;
+ if(want&&!micOn&&!micBusy)startMic();if(!want&&micOn)stopMic();
+ if(!box)return;
+ let v=0;if(micOn){micOn.an.getFloatTimeDomainData(micOn.buf);v=Math.min(1,Math.sqrt(micOn.buf.reduce((s,x)=>s+x*x,0)/micOn.buf.length)*8)}
+ levels.push(v);levels.shift();
+ const badge=$('#vbadge'),text=!on?'OFF':micError||(testing?'TESTING':'ON');
+ if(badge.textContent!==text)badge.textContent=text;box.className=on&&!micError?'live':'';
+ box.querySelectorAll('i').forEach((b,i)=>b.style.height=(3+Math.round(levels[i]*29))+'px');
+},60);
+api.onVoice?.(t=>{vmsg=t;showVoice()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-voicetest]')){if(Date.now()<testUntil){testUntil=0;api.voiceStop()}else{testUntil=Date.now()+30500;api.voiceTest()}}});
+setInterval(()=>{const b=$('[data-voicetest]'),t=Date.now()<testUntil?'Stop test':'Start test';if(b&&b.textContent!==t)b.textContent=t},300);
+const words=()=>[].concat(S.voiceWords??(S.voiceWord||'clip that')).map(w=>String(w).replace(/[^A-Za-z0-9' ]/g,' ').replace(/\s+/g,' ').trim().toLowerCase()).filter(Boolean).slice(0,5);
+const keep=list=>{S.voiceWords=list;S.voiceWord='';set();$('[data-vadd]:not([disabled])')?.focus()};
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches?.('[data-vadd]'))return;e.preventDefault();
+ const w=e.target.value.replace(/[^A-Za-z0-9' ]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+ if(w&&!words().includes(w)&&words().length<5)keep([...words(),w]);else e.target.value=''});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vdel]');if(b)keep(words().filter((_,i)=>i!==+b.dataset.vdel))});
+api.voiceStatus?.().then(t=>{if(t&&!vmsg){vmsg=t;showVoice()}});
+new MutationObserver(showVoice).observe(document.body,{childList:true,subtree:true});
+document.oninput=e=>{
+ if(e.target.id==='q'){query=e.target.value;if(tab!=='Library'){tab='Library';render();$('#q').focus();$('#q').setSelectionRange(query.length,query.length)}else $('#lib').innerHTML=found();return}
+ const ck=e.target.dataset.c;if(ck){CU()[ck]=+e.target.value;e.target.parentElement.querySelector('output').value=e.target.value;paint();return api.set(S)}
+ const gk=e.target.dataset.gk;if(gk){S[gk]=+e.target.value;const o=e.target.parentElement.querySelector('output');if(o)o.value=e.target.value;api.set(S);return}
+ const k=e.target.dataset.k;if(!k)return;
+ cur()[k]=e.target.type==='range'?+e.target.value:e.target.value;
+ const o=e.target.parentElement.querySelector('output');if(o)o.value=e.target.value;
+ $('.stage').innerHTML=draw(cur(),6,tab==='Edit'?460:240);api.set(S);
+};
+document.onchange=e=>{
+ const g=e.target.dataset.g;if(g){S[g]=e.target.value;return set()}
+ if('launch' in e.target.dataset){CU().onLaunch=e.target.checked;return set()}
+ if(e.target.id==='cf'){const f=e.target.files[0];e.target.value='';if(f)loadPhoto(f);return}
+ const s=e.target.dataset.s;
+ if(s){(s==='aimMode'?S:cur())[s]=e.target.value;return set()}
+ if(e.target.id==='name'){cur().name=e.target.value;return set()}
+ if(e.target.id!=='f')return;
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ if(file.size>2e6)return modal('<p>Choose a photo under 2 MB.</p>');
+ const r=new FileReader();r.onload=()=>{add({name:file.name.slice(0,30),image:r.result,scale:1,rot:0,x:0,y:0,opacity:100,anim:'',recoil:''});tab='Edit';set()};r.readAsDataURL(file);
+};
+api.on(s=>{S=s;wait='';if(!game)render()});
+api.onRec(v=>{recOn=v;if(S&&!game&&tab==='Files')render()});api.onFiles(()=>{if(tab==='Files')loadFiles()});api.rec('status').then(r=>{recOn=r.recording;recDir=r.dir});
+api.login().then(v=>{boot=v;if(S)render()});
+api.get().then(s=>{S=s;
+ if(!S.list.some(c=>c.id==='apexggs')){S.list.unshift({...S.list[0],id:'apexggs',name:'ApexGgs',cat:'Classic',image:'',color:'#ff2a1a',len:0,gap:3,thick:2,dot:6,square:false,outline:1,opacity:100,scale:1,rot:0,x:0,y:0,anim:'',recoil:'',ring:0,ring2:0,box:0,chev:0,drop:0,tee:0,glow:0,dash:'',saved:false});api.set(S)}render();const n=document.createElement('div');n.className='toast';n.innerHTML='<img src="dragon.png" width="36" alt=""> Press <b>F11</b> to enter or leave full screen';document.body.append(n);setTimeout(()=>n.remove(),6000)});
+</script>

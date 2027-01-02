@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer:r}=require('electron');
+contextBridge.exposeInMainWorld('rec',{apps:n=>r.send('rec-apps',n),pcm:f=>r.on('rec-pcm',(_,n,i,d)=>f(n,i,d)),key:f=>r.on('rec-key',(_,k,on)=>f(k,on)),source:()=>r.invoke('rec-source'),open:k=>r.invoke('rec-open',k),write:(i,d,p)=>r.send('rec-write',i,d,p),close:(i,s)=>r.send('rec-close',i,s),status:v=>r.send('rec-status',v),note:t=>r.send('rec-note',t),cfg:f=>r.on('rec-cfg',(_,d)=>f(d)),cmd:f=>r.on('rec-cmd',(_,d)=>f(d))});
